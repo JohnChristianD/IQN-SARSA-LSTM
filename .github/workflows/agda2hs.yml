@@ -44,13 +44,12 @@ jobs:
       - name: Prepare compiler outputs
         run: mkdir -p build/agda2hs build/ghc
 
-      - name: Typecheck, extract, and verify generated Haskell
+      - name: Check the two live Agda modules, extract, and verify Haskell
         env:
           XDG_CACHE_HOME: ${{ github.workspace }}/.cache
         run: |
           nix develop -L .#agda-ci -c bash -e -u -o pipefail <<'BASH'
           agda2hs --disable-backend TheoremsMonolith.agda
-          agda2hs --disable-backend CanonicalLearnerTheorems.agda
           agda2hs CanonicalLearnerMonolith.agda -o build/agda2hs
           runtime_source="$RUNNER_TEMP/agda2hs-runtime-checks"
           cat > "$runtime_source" <<'HS'

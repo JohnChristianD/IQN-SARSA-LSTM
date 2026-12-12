@@ -20,7 +20,6 @@ open import Agda.Builtin.String using () renaming (String to ReflString)
 -- These imports provide erased function extensionality and set quotients.
 open import Agda.Builtin.Erased.Funext public
 import Agda.Builtin.Erased.Quotient
-import CanonicalLearnerQuotients
 open import Agda.Builtin.Erased.Propext public using (propext)
 open import Haskell.Prelude public
 open import Haskell.Prim.Thunk public hiding (↑_)
@@ -51,7 +50,6 @@ module PublicBuiltinSigma = Agda.Builtin.Sigma
 module PublicBuiltinString = Agda.Builtin.String
 module PublicErasedFunext = Agda.Builtin.Erased.Funext
 module PublicErasedQuotient = Agda.Builtin.Erased.Quotient
-module PublicCanonicalLearnerQuotients = CanonicalLearnerQuotients
 module PublicErasedPropext = Agda.Builtin.Erased.Propext
 module PublicHaskellPrelude = Haskell.Prelude
 module PublicThunk = Haskell.Prim.Thunk
